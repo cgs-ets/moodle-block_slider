@@ -91,9 +91,10 @@ class block_slider extends block_base
             $filename = $file->get_filename();
             if ($filename <> '.') {
                 $src = moodle_url::make_pluginfile_url($file->get_contextid(), $file->get_component(), $file->get_filearea(), $file->get_itemid()     , $file->get_filepath(), $filename );
-                if( isset($this->config->url[$id])) {
-                    $url = $this->config->url[$id];
-                    $this->content->text .= '<a href="' . $url . '">';
+                // Reset per slide so a previous slide's URL never leaks into this one.
+                $url = isset($this->config->url[$id]) ? trim($this->config->url[$id]) : '';
+                if (!empty($url)) {
+                    $this->content->text .= '<a href="' . s($url) . '">';
                 }
                 $this->content->text .= '<img src="' . $src . '" alt="' . $filename . '" />';
                 if(!empty($url)) {
